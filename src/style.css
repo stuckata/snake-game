@@ -38,6 +38,11 @@ h1 {
     sans-serif;
   letter-spacing: -0.07em;
 }
+.scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
 .score {
   display: grid;
   text-align: right;
