@@ -7,7 +7,25 @@
   </head>
   <body>
     <main>
-      <h1>Snake Game</h1>
+      <header>
+        <h1>Snake Game</h1>
+        <div class="score">Score <strong id="score">0</strong></div>
+      </header>
+      <div class="field">
+        <canvas aria-label="Snake playing field" role="img"></canvas>
+      </div>
+      <section aria-label="Game controls">
+        <p id="status" role="status">Ready</p>
+        <div class="controls">
+          <button id="start">Start</button
+          ><button id="pause" disabled>Pause</button
+          ><button id="resume" disabled>Resume</button
+          ><button id="restart">Restart</button>
+        </div>
+      </section>
+      <p class="instructions">
+        Arrow keys or <b>WASD</b> to steer. On touchscreens, swipe the board.
+      </p>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
