@@ -1,4 +1,4 @@
-﻿import type { GameState } from './core/game';
+import type { GameState } from './core/game';
 
 export function renderGame(canvas: HTMLCanvasElement, state: GameState) {
   const size = Math.round(

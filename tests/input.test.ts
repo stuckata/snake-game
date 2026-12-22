@@ -1,4 +1,4 @@
-﻿import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { bindInput } from '../src/input';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -85,4 +85,21 @@ it('uses the dominant axis and 16 pixel threshold; ignores invalidated gestures'
   touch('touchstart', 0, 0);
   touch('touchend', 30, 0, 0);
   expect(turn).toHaveBeenCalledTimes(4);
+});
+
+it('cancels a swipe when a second finger touches outside the canvas', () => {
+  const { touch, turn } = setup();
+  touch('touchstart', 0, 0);
+  document.dispatchEvent(
+    Object.assign(new Event('touchstart'), {
+      touches: [{ identifier: 1 }, { identifier: 2 }],
+    }),
+  );
+  touch('touchend', 30, 0, 0);
+  expect(turn).not.toHaveBeenCalled();
+
+  touch('touchstart', 0, 0);
+  touch('touchend', 0, 30, 0);
+  expect(turn).toHaveBeenCalledTimes(1);
+  expect(turn).toHaveBeenCalledWith('down');
 });

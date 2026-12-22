@@ -1,4 +1,4 @@
-﻿import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createGame, type GameState } from '../src/core/game';
 import { createGameLoop } from '../src/game-loop';
 

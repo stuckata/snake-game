@@ -1,8 +1,16 @@
 # Snake Game
 
-A small browser-based Snake game built with Vanilla TypeScript and Vite. The
-project is currently at the initialization stage; gameplay is not implemented
-yet.
+A playable browser Snake game built with TypeScript and Vite. Select **Start**
+and steer with the arrow keys or WASD, or swipe the board on a touchscreen.
+Each food grows the snake, adds 10 points to the displayed score, and increases
+speed until the maximum speed is reached. Hit a wall or your body for **Game
+Over**; fill the board for **Victory**.
+
+Use **Pause** and **Resume** to take a break, or **Restart** to begin a fresh
+round. Hiding the browser tab pauses play automatically; select **Resume** when
+you return.
+
+Remaining work: best-score persistence, the full end-to-end test suite, and deployment.
 
 ## Prerequisites
 

@@ -1,4 +1,4 @@
-﻿import type { Direction } from './core/game';
+import type { Direction } from './core/game';
 
 const keys = new Map<string, Direction>([
   ['arrowup', 'up'],

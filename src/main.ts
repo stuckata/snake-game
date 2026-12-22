@@ -1,4 +1,4 @@
-﻿import './style.css';
+import './style.css';
 import { createGame, type GameState } from './core/game';
 import { createGameLoop } from './game-loop';
 import { bindInput } from './input';

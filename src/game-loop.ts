@@ -1,4 +1,4 @@
-﻿import * as core from './core/game';
+import * as core from './core/game';
 
 export function createGameLoop(
   initialState: core.GameState,
