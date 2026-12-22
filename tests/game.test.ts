@@ -48,7 +48,14 @@ describe('round and food initialization', () => {
   it('assigns each equal-width sample bucket to a distinct unoccupied cell', () => {
     const cells = new Set<string>();
     for (let i = 0; i < 397; i++) {
-      const { snake, food } = createGame(() => (i + 0.5) / 397);
+      const { snake, food, width, height } = createGame(() => (i + 0.5) / 397);
+      expect(food).not.toBeNull();
+      expect(Number.isInteger(food?.x)).toBe(true);
+      expect(Number.isInteger(food?.y)).toBe(true);
+      expect(food?.x).toBeGreaterThanOrEqual(0);
+      expect(food?.x).toBeLessThan(width);
+      expect(food?.y).toBeGreaterThanOrEqual(0);
+      expect(food?.y).toBeLessThan(height);
       expect(snake).not.toContainEqual(food);
       expect(food).toMatchObject({
         x: expect.any(Number),
@@ -95,6 +102,8 @@ describe('turns and movement', () => {
     expect(state.food).toEqual({ x: 0, y: 0 });
     expect(movementIntervalMs(state.score)).toBe(190);
     state = frozen(tick(frozen(turn(state, 'up')), noDraw));
+    expect(state.score).toBe(10);
+    expect(state.food).toEqual({ x: 0, y: 0 });
     expect(state.snake).toEqual([
       { x: 11, y: 9 },
       { x: 11, y: 10 },
