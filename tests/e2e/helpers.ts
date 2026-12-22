@@ -6,5 +6,5 @@ export async function openGame(page: Page, samples: number[]) {
     let index = 0;
     Math.random = () => values[Math.min(index++, values.length - 1)];
   }, samples);
-  await page.goto('/');
+  await page.goto('./');
 }

@@ -108,7 +108,7 @@ test('gameplay continues when localStorage access throws', async ({ page }) => {
       },
     });
   }, initialFood);
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('#best-score')).toHaveText('0');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await page.clock.runFor(200);
@@ -169,7 +169,7 @@ test('large best score fits at mobile and desktop viewport widths', async ({
   await page.addInitScript(() =>
     localStorage.setItem('snake.bestScore.v1', '9007199254740991'),
   );
-  await page.goto('/');
+  await page.goto('./');
   for (const width of [320, 375, 1280]) {
     await page.setViewportSize({ width, height: 850 });
     const bestScore = page.locator('#best-score');

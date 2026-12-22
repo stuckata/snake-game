@@ -14,7 +14,8 @@ Your best score updates as you play and survives restarts. When browser storage
 is available, it also survives reloads on the same origin. If saving fails,
 your record is still tracked until you leave or reload the page.
 
-Remaining work: the full end-to-end test suite and deployment.
+Expected deployment URL: <https://stuckata.github.io/snake-game/> (not yet
+deployed).
 
 ## Prerequisites
 
@@ -51,7 +52,37 @@ Use `npm run test:watch` during development and `npm run format` to format
 the source and configuration files. Approved project documentation is excluded
 from automatic formatting to avoid unrelated edits.
 
-Run `npm run preview` after building to serve the production build locally.
+Run `npm run preview` after building to serve the production build locally at
+http://localhost:4173/.
+
+## GitHub Pages deployment
+
+The site is hosted on GitHub Pages from the production `dist/` build. Local
+builds use the root path; CI builds use `/snake-game/`. To reproduce the Pages
+path locally, stop any existing preview server and run:
+
+```powershell
+$env:VITE_BASE_PATH = '/snake-game/'
+npm run build
+npm run test:e2e
+Remove-Item Env:VITE_BASE_PATH
+```
+
+Playwright starts the production preview at the repository path. To inspect it
+manually, set `$env:VITE_BASE_PATH = '/snake-game/'` and run `npm run preview`
+in that terminal, then open http://localhost:4173/snake-game/. Before the first deployment, a repository
+admin must set **Settings → Pages → Build and deployment → Source** to **GitHub
+Actions**. The CI workflow runs the quality checks and browser
+tests, uploads the verified build, then deploys only after successful checks
+on a push to `main`. Pull requests and feature branches never deploy. A failed
+check blocks deployment; a failed deployment is visible in Actions and can be
+retried after resolving the cause.
+
+To roll back a bad release, submit a reviewed revert PR to `main` for the
+offending change. The successful main-branch workflow will rebuild and publish
+the restored version. No deployment secrets or personal access token are
+required. WebKit tests pass in Linux CI; local Windows Playwright may lack its
+required WebKit runtime libraries.
 
 ## End-to-end tests
 

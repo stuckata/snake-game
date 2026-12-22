@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const basePath = process.env.VITE_BASE_PATH || '/';
+const previewPort = basePath === '/' ? 4173 : 4174;
+const baseURL = new URL(basePath, `http://127.0.0.1:${previewPort}`).toString();
+
 export default defineConfig({
   testDir: './tests/e2e',
   testMatch: '**/*.spec.ts',
@@ -7,7 +11,7 @@ export default defineConfig({
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
@@ -29,9 +33,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1',
-    url: 'http://127.0.0.1:4173',
-    reuseExistingServer: !process.env.CI,
+    command: `npm run preview -- --host 127.0.0.1 --port ${previewPort} --strictPort`,
+    url: baseURL,
+    reuseExistingServer: !process.env.CI && basePath === '/',
     timeout: 30_000,
   },
 });
