@@ -45,6 +45,25 @@ it.each([
   expect(storage.setItem).not.toHaveBeenCalled();
 });
 
+it.each([
+  Number.NaN,
+  Number.POSITIVE_INFINITY,
+  Number.NEGATIVE_INFINITY,
+  -1,
+  1.5,
+  Number.MAX_SAFE_INTEGER + 1,
+])(
+  'ignores invalid score input %s without changing or saving the best',
+  (score) => {
+    const storage = memoryStorage('42');
+    const tracker = createBestScore(() => storage);
+
+    expect(tracker.record(score)).toBe(42);
+    expect(tracker.getBestScore()).toBe(42);
+    expect(storage.setItem).not.toHaveBeenCalled();
+  },
+);
+
 it('reads once and writes only strictly higher records', () => {
   const storage = memoryStorage('17');
   const tracker = createBestScore(() => storage);
