@@ -1,6 +1,6 @@
 # Architecture
 
-Status: proposed MVP baseline.
+Status: approved MVP baseline.
 
 ## Stack
 TypeScript (strict), HTML, CSS, HTML5 Canvas, Vite, Node.js 24 LTS and npm. Vitest for logic tests; Playwright for browser tests; ESLint and Prettier for code quality. GitHub Actions for CI; GitHub Pages as a proposed static hosting target. No backend, framework, database or container required.

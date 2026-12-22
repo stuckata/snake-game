@@ -1,6 +1,6 @@
 # Test plan
 
-Status: proposed; no implementation or executed tests yet.
+Status: approved MVP test plan; game implementation and execution of these scenarios are pending.
 
 ## Strategy
 Use Vitest for deterministic rule and multi-tick tests; use Playwright for a small set of real-browser user flows. Inject randomness and control scheduling with fake timers in integration tests. Avoid real sleeps and assertions tied to private implementation details. Use fixed states for edge cases and test through public transitions.

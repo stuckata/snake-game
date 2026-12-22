@@ -1,6 +1,6 @@
 # Snake — product specification
 
-Status: proposed MVP baseline, pending owner approval.
+Status: approved MVP baseline.
 
 ## Goal and scope
 A classic single-player Snake game playable in a modern desktop or mobile browser without an account, backend or installation for the player. Use a simple retro-inspired visual style. Multiplayer, online leaderboards, accounts, sound and alternative game modes are out of scope.
@@ -28,5 +28,5 @@ States: ready, running, paused, gameOver, won. Initial load is ready. Start is v
 ## UI
 Show board, current score, best score, state feedback and relevant controls. Use readable contrast, labeled buttons, keyboard-operable controls and visible focus. Prevent default browser behavior only for handled game inputs where appropriate. No external assets are required.
 
-## Proposed defaults
-Grid size, initial length, scoring, speed curve, retro styling, one-turn-per-tick policy and auto-pause are proposed decisions, not previously confirmed requirements. Change them only through an approved specification update.
+## Approved defaults
+Grid size, initial length, scoring, speed curve, retro styling, one-turn-per-tick policy and auto-pause are approved decisions. Change them only through an approved specification update.
