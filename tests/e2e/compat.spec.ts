@@ -1,16 +1,5 @@
 import { expect, test } from '@playwright/test';
-
-async function openGame(
-  page: import('@playwright/test').Page,
-  samples: number[],
-) {
-  await page.clock.install();
-  await page.addInitScript((values: number[]) => {
-    let index = 0;
-    Math.random = () => values[Math.min(index++, values.length - 1)];
-  }, samples);
-  await page.goto('/');
-}
+import { openGame } from './helpers';
 
 test('initial keyboard gameplay reaches Game Over', async ({ page }) => {
   await openGame(page, [227.5 / 397, 0]);
