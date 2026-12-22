@@ -10,7 +10,11 @@ Use **Pause** and **Resume** to take a break, or **Restart** to begin a fresh
 round. Hiding the browser tab pauses play automatically; select **Resume** when
 you return.
 
-Remaining work: best-score persistence, the full end-to-end test suite, and deployment.
+Your best score updates as you play and survives restarts. When browser storage
+is available, it also survives reloads on the same origin. If saving fails,
+your record is still tracked until you leave or reload the page.
+
+Remaining work: the full end-to-end test suite and deployment.
 
 ## Prerequisites
 

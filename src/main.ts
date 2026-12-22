@@ -3,9 +3,12 @@ import { createGame, type GameState } from './core/game';
 import { createGameLoop } from './game-loop';
 import { bindInput } from './input';
 import { renderGame } from './renderer';
+import { createBestScore } from './storage';
 
 const canvas = document.querySelector('canvas')!;
 const score = document.querySelector('#score')!;
+const bestScore = document.querySelector('#best-score')!;
+const tracker = createBestScore(() => window.localStorage);
 const status = document.querySelector('#status')!;
 const start = document.querySelector<HTMLButtonElement>('#start')!;
 const pause = document.querySelector<HTMLButtonElement>('#pause')!;
@@ -23,7 +26,10 @@ let displayed: GameState | undefined;
 function display(state: GameState) {
   if (state.snake !== displayed?.snake || state.food !== displayed?.food)
     renderGame(canvas, state);
-  if (state.score !== displayed?.score) score.textContent = String(state.score);
+  if (state.score !== displayed?.score) {
+    score.textContent = String(state.score);
+    bestScore.textContent = String(tracker.record(state.score));
+  }
   if (state.status !== displayed?.status) {
     status.textContent = labels[state.status];
     start.disabled = state.status !== 'ready';
