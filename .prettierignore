@@ -4,3 +4,5 @@ coverage/
 package-lock.json
 AGENTS.md
 docs/
+playwright-report/
+test-results/

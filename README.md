@@ -53,6 +53,24 @@ from automatic formatting to avoid unrelated edits.
 
 Run `npm run preview` after building to serve the production build locally.
 
+## End-to-end tests
+
+Build the production app, install Playwright's browser engines, and run the
+browser suite:
+
+```sh
+npm run build
+npx playwright install chromium firefox webkit
+npm run test:e2e
+```
+
+Chromium runs the full suite, including mobile touch and 320px/375px layouts.
+Firefox and WebKit run representative keyboard and persistence journeys. For
+interactive debugging, run `npm run test:e2e -- --debug`. CI uploads the
+Playwright report and traces when a check fails. The visibility scenario uses a
+deterministic simulated `visibilitychange` event because reliable real tab
+switching is unavailable in headless CI.
+
 ## Project documentation
 
 - [Agent instructions](AGENTS.md)
